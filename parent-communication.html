@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parent Communication - शिक्षा सेतु</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <a href="index.html" class="back-btn">← Back</a>
+            <h1>Parent Alerts</h1>
+            <button class="compose-btn" onclick="openComposeModal()">✉ Compose</button>
+        </header>
+
+        <!-- Communication Stats -->
+        <section class="comm-stats">
+            <div class="stat-card-small">
+                <div class="stat-icon">📤</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="sentToday">0</div>
+                    <div class="stat-label">Sent Today</div>
+                </div>
+            </div>
+            <div class="stat-card-small">
+                <div class="stat-icon">✓</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="delivered">0</div>
+                    <div class="stat-label">Delivered</div>
+                </div>
+            </div>
+            <div class="stat-card-small">
+                <div class="stat-icon">⏳</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="pending">0</div>
+                    <div class="stat-label">Pending</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Templates -->
+        <section class="templates-section">
+            <h3>Quick Message Templates</h3>
+            <div class="template-grid">
+                <div class="template-card" onclick="useTemplate('absence')">
+                    <div class="template-icon">⚠️</div>
+                    <h4>Absence Alert</h4>
+                    <p>Notify about student absence</p>
+                </div>
+                <div class="template-card" onclick="useTemplate('performance')">
+                    <div class="template-icon">📊</div>
+                    <h4>Performance Update</h4>
+                    <p>Share learning progress</p>
+                </div>
+                <div class="template-card" onclick="useTemplate('meeting')">
+                    <div class="template-icon">📅</div>
+                    <h4>Meeting Request</h4>
+                    <p>Schedule parent meeting</p>
+                </div>
+                <div class="template-card" onclick="useTemplate('achievement')">
+                    <div class="template-icon">🏆</div>
+                    <h4>Achievement</h4>
+                    <p>Celebrate student success</p>
+                </div>
+                <div class="template-card" onclick="useTemplate('reminder')">
+                    <div class="template-icon">🔔</div>
+                    <h4>General Reminder</h4>
+                    <p>Event or deadline reminder</p>
+                </div>
+                <div class="template-card" onclick="useTemplate('custom')">
+                    <div class="template-icon">✏️</div>
+                    <h4>Custom Message</h4>
+                    <p>Write your own message</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Automated Alerts -->
+        <section class="auto-alerts-section">
+            <h3>Automated Alert Settings</h3>
+            <div class="alert-settings">
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <h4>Consecutive Absence Alert</h4>
+                        <p>Send alert after 3 consecutive absences</p>
+                    </div>
+                    <label class="toggle">
+                        <input type="checkbox" id="autoAbsence" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <h4>Weekly Progress Report</h4>
+                        <p>Send weekly summary every Friday</p>
+                    </div>
+                    <label class="toggle">
+                        <input type="checkbox" id="autoWeekly" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <h4>Monthly Report Card</h4>
+                        <p>Send comprehensive report at month end</p>
+                    </div>
+                    <label class="toggle">
+                        <input type="checkbox" id="autoMonthly" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <h4>Low Performance Alert</h4>
+                        <p>Alert when learning milestones are missed</p>
+                    </div>
+                    <label class="toggle">
+                        <input type="checkbox" id="autoPerformance" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <!-- Message History -->
+        <section class="message-history">
+            <h3>Recent Messages</h3>
+            <div class="message-list" id="messageList">
+                <!-- Messages will be loaded dynamically -->
+            </div>
+        </section>
+
+        <!-- Compose Message Modal -->
+        <div class="modal" id="composeModal">
+            <div class="modal-content large">
+                <div class="modal-header">
+                    <h3>Compose Message</h3>
+                    <button class="close-btn" onclick="closeComposeModal()">×</button>
+                </div>
+                
+                <form id="composeForm" class="compose-form">
+                    <div class="form-group">
+                        <label for="messageType">Message Type</label>
+                        <select id="messageType" class="form-control" onchange="updateMessagePreview()">
+                            <option value="sms">SMS (160 characters)</option>
+                            <option value="voice">Voice Call (Text-to-Speech)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="recipients">Recipients</label>
+                        <select id="recipients" class="form-control" multiple>
+                            <option value="all">All Parents</option>
+                            <option value="class1">Class 1 Parents</option>
+                            <option value="class2">Class 2 Parents</option>
+                            <option value="at-risk">At-Risk Students' Parents</option>
+                            <option value="custom">Select Individual Parents</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="messageLanguage">Language</label>
+                        <select id="messageLanguage" class="form-control">
+                            <option value="hi">Hindi (हिंदी)</option>
+                            <option value="en">English</option>
+                            <option value="regional">Regional Language</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="messageContent">Message Content</label>
+                        <textarea id="messageContent" class="form-control" rows="5" maxlength="160" placeholder="Type your message here..."></textarea>
+                        <div class="char-count">
+                            <span id="charCount">0</span>/160 characters
+                        </div>
+                    </div>
+
+                    <div class="message-preview">
+                        <h4>Preview</h4>
+                        <div class="preview-box" id="messagePreview">
+                            Your message will appear here...
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="scheduleTime">Schedule (Optional)</label>
+                        <input type="datetime-local" id="scheduleTime" class="form-control">
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" onclick="closeComposeModal()">Cancel</button>
+                        <button type="button" class="btn-outline" onclick="saveDraft()">Save Draft</button>
+                        <button type="submit" class="btn-primary">Send Message</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/parent-communication.js"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard - शिक्षा सेतु</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <a href="index.html" class="back-btn">← Back</a>
+            <h1>Teacher Dashboard</h1>
+            <div class="status-indicator">
+                <span class="status-dot" id="onlineStatus"></span>
+            </div>
+        </header>
+
+        <!-- Teacher Info -->
+        <section class="teacher-info">
+            <div class="profile-section">
+                <div class="avatar">T</div>
+                <div class="info">
+                    <h2 id="teacherName">Teacher Name</h2>
+                    <p id="schoolName">School Name</p>
+                    <p class="date" id="currentDate"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="quick-actions">
+            <h3>Quick Actions</h3>
+            <div class="action-grid">
+                <button class="action-btn primary" onclick="location.href='attendance.html'">
+                    <span class="btn-icon">✓</span>
+                    Mark Attendance
+                </button>
+                <button class="action-btn secondary" onclick="location.href='learning-progress.html'">
+                    <span class="btn-icon">📊</span>
+                    Update Progress
+                </button>
+                <button class="action-btn warning" onclick="location.href='reports.html'">
+                    <span class="btn-icon">⚠</span>
+                    View Alerts
+                </button>
+                <button class="action-btn info" onclick="syncData()">
+                    <span class="btn-icon">🔄</span>
+                    Sync Data
+                </button>
+            </div>
+        </section>
+
+        <!-- Class Overview -->
+        <section class="class-overview">
+            <h3>My Classes</h3>
+            <div class="class-list" id="classList">
+                <!-- Classes will be loaded dynamically -->
+            </div>
+        </section>
+
+        <!-- Recent Alerts -->
+        <section class="alerts-section">
+            <h3>Recent Alerts <span class="badge" id="alertCount">0</span></h3>
+            <div class="alert-list" id="alertList">
+                <!-- Alerts will be loaded dynamically -->
+            </div>
+        </section>
+
+        <!-- Attendance Summary -->
+        <section class="summary-section">
+            <h3>This Week's Summary</h3>
+            <div class="summary-cards">
+                <div class="summary-card">
+                    <div class="summary-icon green">✓</div>
+                    <div class="summary-content">
+                        <div class="summary-value" id="weekPresent">0</div>
+                        <div class="summary-label">Average Present</div>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-icon red">✗</div>
+                    <div class="summary-content">
+                        <div class="summary-value" id="weekAbsent">0</div>
+                        <div class="summary-label">Average Absent</div>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-icon orange">⚠</div>
+                    <div class="summary-content">
+                        <div class="summary-value" id="weekAtRisk">0</div>
+                        <div class="summary-label">Students At Risk</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer Navigation -->
+        <nav class="bottom-nav">
+            <a href="index.html" class="nav-item">
+                <span class="nav-icon">🏠</span>
+                <span>Home</span>
+            </a>
+            <a href="teacher-dashboard.html" class="nav-item active">
+                <span class="nav-icon">📋</span>
+                <span>Dashboard</span>
+            </a>
+            <a href="attendance.html" class="nav-item">
+                <span class="nav-icon">✓</span>
+                <span>Attendance</span>
+            </a>
+            <a href="reports.html" class="nav-item">
+                <span class="nav-icon">📊</span>
+                <span>Reports</span>
+            </a>
+        </nav>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

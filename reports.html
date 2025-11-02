@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports & Alerts - शिक्षा सेतु</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <a href="teacher-dashboard.html" class="back-btn">← Back</a>
+            <h1>Reports & Alerts</h1>
+            <button class="export-btn" onclick="exportReport()">Export</button>
+        </header>
+
+        <!-- Filter Section -->
+        <section class="filter-section">
+            <div class="form-group">
+                <label for="reportType">Report Type</label>
+                <select id="reportType" class="form-control" onchange="changeReportType()">
+                    <option value="alerts">Early Warning Alerts</option>
+                    <option value="attendance">Attendance Summary</option>
+                    <option value="learning">Learning Progress</option>
+                    <option value="monthly">Monthly Report</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="classFilter">Class</label>
+                <select id="classFilter" class="form-control" onchange="filterReports()">
+                    <option value="all">All Classes</option>
+                    <option value="class1">Class 1</option>
+                    <option value="class2">Class 2</option>
+                    <option value="class3">Class 3</option>
+                    <option value="class4">Class 4</option>
+                    <option value="class5">Class 5</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Alert Cards -->
+        <section class="alerts-dashboard" id="alertsDashboard">
+            <h3>Early Warning System</h3>
+            
+            <!-- Critical Alerts -->
+            <div class="alert-category">
+                <h4 class="alert-category-title critical">
+                    <span class="alert-icon">🚨</span>
+                    Critical - Immediate Action Required
+                    <span class="badge-count" id="criticalCount">0</span>
+                </h4>
+                <div class="alert-cards" id="criticalAlerts">
+                    <!-- Critical alerts will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Warning Alerts -->
+            <div class="alert-category">
+                <h4 class="alert-category-title warning">
+                    <span class="alert-icon">⚠️</span>
+                    Warning - Monitor Closely
+                    <span class="badge-count" id="warningCount">0</span>
+                </h4>
+                <div class="alert-cards" id="warningAlerts">
+                    <!-- Warning alerts will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Info Alerts -->
+            <div class="alert-category">
+                <h4 class="alert-category-title info">
+                    <span class="alert-icon">ℹ️</span>
+                    Information
+                    <span class="badge-count" id="infoCount">0</span>
+                </h4>
+                <div class="alert-cards" id="infoAlerts">
+                    <!-- Info alerts will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Attendance Report -->
+        <section class="report-section" id="attendanceReport" style="display:none;">
+            <h3>Attendance Summary</h3>
+            <div class="date-range">
+                <input type="date" id="startDate" class="form-control">
+                <span>to</span>
+                <input type="date" id="endDate" class="form-control">
+                <button class="btn-primary" onclick="generateAttendanceReport()">Generate</button>
+            </div>
+            
+            <div class="chart-container">
+                <canvas id="attendanceChart"></canvas>
+            </div>
+
+            <div class="report-table">
+                <table id="attendanceTable">
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Roll No</th>
+                            <th>Present</th>
+                            <th>Absent</th>
+                            <th>Percentage</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="attendanceTableBody">
+                        <!-- Data will be loaded dynamically -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Learning Progress Report -->
+        <section class="report-section" id="learningReport" style="display:none;">
+            <h3>Learning Progress Report</h3>
+            
+            <div class="progress-overview">
+                <div class="progress-card">
+                    <h4>Reading Skills</h4>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 75%">75%</div>
+                    </div>
+                </div>
+                <div class="progress-card">
+                    <h4>Math Skills</h4>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 68%">68%</div>
+                    </div>
+                </div>
+                <div class="progress-card">
+                    <h4>Writing Skills</h4>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 82%">82%</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="student-progress-list" id="studentProgressList">
+                <!-- Student progress will be loaded here -->
+            </div>
+        </section>
+
+        <!-- Monthly Report -->
+        <section class="report-section" id="monthlyReport" style="display:none;">
+            <h3>Monthly Comprehensive Report</h3>
+            
+            <div class="month-selector">
+                <select id="monthSelect" class="form-control">
+                    <option value="0">January</option>
+                    <option value="1">February</option>
+                    <option value="2">March</option>
+                    <option value="3">April</option>
+                    <option value="4">May</option>
+                    <option value="5">June</option>
+                    <option value="6">July</option>
+                    <option value="7">August</option>
+                    <option value="8">September</option>
+                    <option value="9">October</option>
+                    <option value="10">November</option>
+                    <option value="11">December</option>
+                </select>
+                <select id="yearSelect" class="form-control">
+                    <option value="2025">2025</option>
+                    <option value="2024">2024</option>
+                </select>
+            </div>
+
+            <div class="monthly-stats">
+                <div class="stat-box">
+                    <div class="stat-number">85%</div>
+                    <div class="stat-label">Avg Attendance</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">12</div>
+                    <div class="stat-label">At-Risk Students</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">45</div>
+                    <div class="stat-label">Alerts Sent</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">92%</div>
+                    <div class="stat-label">Parent Response</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Export Options Modal -->
+        <div class="modal" id="exportModal">
+            <div class="modal-content">
+                <h3>Export Report</h3>
+                <div class="export-options">
+                    <button class="export-option" onclick="exportAs('pdf')">
+                        <span class="export-icon">📄</span>
+                        Export as PDF
+                    </button>
+                    <button class="export-option" onclick="exportAs('excel')">
+                        <span class="export-icon">📊</span>
+                        Export as Excel
+                    </button>
+                    <button class="export-option" onclick="exportAs('csv')">
+                        <span class="export-icon">📋</span>
+                        Export as CSV
+                    </button>
+                    <button class="export-option" onclick="exportAs('print')">
+                        <span class="export-icon">🖨️</span>
+                        Print Report
+                    </button>
+                </div>
+                <button class="btn-secondary" onclick="closeExportModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/reports.js"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Records - शिक्षा सेतु</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <a href="index.html" class="back-btn">← Back</a>
+            <h1>Student Records</h1>
+            <button class="add-btn" onclick="openAddStudentModal()">+ Add</button>
+        </header>
+
+        <!-- Search & Filter -->
+        <section class="search-filter-section">
+            <input type="text" id="studentSearch" class="search-input" placeholder="🔍 Search by name, roll number, or parent name...">
+            
+            <div class="filter-chips">
+                <button class="chip active" data-filter="all">All Students</button>
+                <button class="chip" data-filter="at-risk">At Risk</button>
+                <button class="chip" data-filter="excellent">Excellent</button>
+                <button class="chip" data-filter="needs-attention">Needs Attention</button>
+            </div>
+        </section>
+
+        <!-- Student Cards -->
+        <section class="students-grid" id="studentsGrid">
+            <!-- Students will be loaded dynamically -->
+        </section>
+
+        <!-- Add/Edit Student Modal -->
+        <div class="modal" id="studentModal">
+            <div class="modal-content large">
+                <div class="modal-header">
+                    <h3 id="modalTitle">Add New Student</h3>
+                    <button class="close-btn" onclick="closeStudentModal()">×</button>
+                </div>
+                
+                <form id="studentForm" class="student-form">
+                    <div class="form-section">
+                        <h4>Basic Information</h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="studentName">Full Name *</label>
+                                <input type="text" id="studentName" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="rollNumber">Roll Number *</label>
+                                <input type="text" id="rollNumber" class="form-control" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="studentClass">Class *</label>
+                                <select id="studentClass" class="form-control" required>
+                                    <option value="">Select Class</option>
+                                    <option value="class1">Class 1</option>
+                                    <option value="class2">Class 2</option>
+                                    <option value="class3">Class 3</option>
+                                    <option value="class4">Class 4</option>
+                                    <option value="class5">Class 5</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="dateOfBirth">Date of Birth</label>
+                                <input type="date" id="dateOfBirth" class="form-control">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="gender">Gender</label>
+                                <select id="gender" class="form-control">
+                                    <option value="">Select</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="admissionDate">Admission Date</label>
+                                <input type="date" id="admissionDate" class="form-control">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h4>Parent/Guardian Information</h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="parentName">Parent/Guardian Name *</label>
+                                <input type="text" id="parentName" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="parentPhone">Phone Number *</label>
+                                <input type="tel" id="parentPhone" class="form-control" required pattern="[0-9]{10}">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="address">Address</label>
+                            <textarea id="address" class="form-control" rows="2"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h4>Additional Information</h4>
+                        <div class="form-group">
+                            <label for="notes">Notes (Health issues, special needs, etc.)</label>
+                            <textarea id="notes" class="form-control" rows="3"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" onclick="closeStudentModal()">Cancel</button>
+                        <button type="submit" class="btn-primary">Save Student</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Student Detail Modal -->
+        <div class="modal" id="studentDetailModal">
+            <div class="modal-content large">
+                <div class="modal-header">
+                    <h3 id="detailStudentName">Student Details</h3>
+                    <button class="close-btn" onclick="closeDetailModal()">×</button>
+                </div>
+                
+                <div class="student-detail-content" id="studentDetailContent">
+                    <!-- Student details will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/students.js"></script>
+</body>
+</html>

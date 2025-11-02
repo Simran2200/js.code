@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mark Attendance - शिक्षा सेतु</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <a href="teacher-dashboard.html" class="back-btn">← Back</a>
+            <h1>Mark Attendance</h1>
+            <button class="save-btn" id="saveAttendance">Save</button>
+        </header>
+
+        <!-- Date & Class Selection -->
+        <section class="selection-section">
+            <div class="form-group">
+                <label for="attendanceDate">Date</label>
+                <input type="date" id="attendanceDate" class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="classSelect">Select Class</label>
+                <select id="classSelect" class="form-control">
+                    <option value="">Choose a class...</option>
+                    <option value="class1">Class 1</option>
+                    <option value="class2">Class 2</option>
+                    <option value="class3">Class 3</option>
+                    <option value="class4">Class 4</option>
+                    <option value="class5">Class 5</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="attendance-actions">
+            <button class="quick-action-btn" onclick="markAllPresent()">
+                <span>✓</span> Mark All Present
+            </button>
+            <button class="quick-action-btn" onclick="markAllAbsent()">
+                <span>✗</span> Mark All Absent
+            </button>
+            <button class="quick-action-btn" onclick="resetAttendance()">
+                <span>↺</span> Reset
+            </button>
+        </section>
+
+        <!-- Search -->
+        <section class="search-section">
+            <input type="text" id="studentSearch" class="search-input" placeholder="🔍 Search student by name or roll number...">
+        </section>
+
+        <!-- Student List -->
+        <section class="student-list-section">
+            <div class="list-header">
+                <span>Student</span>
+                <span>Status</span>
+            </div>
+            <div class="student-list" id="studentList">
+                <!-- Students will be loaded dynamically -->
+            </div>
+        </section>
+
+        <!-- Summary Bar -->
+        <div class="attendance-summary-bar">
+            <div class="summary-item">
+                <span class="summary-label">Present:</span>
+                <span class="summary-value green" id="presentCount">0</span>
+            </div>
+            <div class="summary-item">
+                <span class="summary-label">Absent:</span>
+                <span class="summary-value red" id="absentCount">0</span>
+            </div>
+            <div class="summary-item">
+                <span class="summary-label">Total:</span>
+                <span class="summary-value" id="totalCount">0</span>
+            </div>
+        </div>
+
+        <!-- Success Message -->
+        <div class="toast" id="toast"></div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/attendance.js"></script>
+</body>
+</html>
